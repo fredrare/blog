@@ -2,7 +2,12 @@
 title: Que te sigan un poco menos
 description: Que te sigan menos... aunque sea cuando estés en casa
 date: 2021-07-27
-aliases: ["tracking","firewall","acl","redes","ads"]
+aliases:
+  - tracking
+  - firewall
+  - acl
+  - redes
+  - ads
 tags:
   - seguridad
   - redes
