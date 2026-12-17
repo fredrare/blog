@@ -1,7 +1,7 @@
 {{ $dateOrder := div (sub .Date.Day 1) 7 | math.Floor | int }}
 {{ $suffixes := slice "st" "nd" "rd" "th" "th" }}
 <div class="flex flex-col items-end gap-1">
-	<h2 class="flex justify-end gap-1 items-center">
+	<h2 class="flex justify-end gap-2 items-center">
 		{{- $image := resources.Get .Site.Params.Avatar -}}
 		{{- $resizedAvatar := $image.Resize "128x webp q100" -}}
 		<a href="{{ .Site.BaseURL }}" title="{{ .Site.Title }}" class="heading font-cursive icon">

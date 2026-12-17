@@ -1,5 +1,5 @@
 <div class="pb-4 flex flex-col gap-1 items-end">
-	<h1 class="flex justify-end gap-1 items-center">
+	<h1 class="flex justify-end gap-2 items-center">
 		{{- $image := resources.Get .Site.Params.Avatar -}}
 		{{- $resizedAvatar := $image.Resize "128x webp q100" -}}
 		<a href="{{ .Site.BaseURL }}" title="{{ .Site.Title }}" class="heading font-cursive icon">
