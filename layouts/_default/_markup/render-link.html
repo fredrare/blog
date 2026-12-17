@@ -2,6 +2,7 @@
   href="{{ .Destination | safeURL }}"
   title="{{ .Title }}"
   {{ if or ( hasPrefix .Destination "//" ) ( hasPrefix .Destination "http" ) }}
+    class="external"
     target="_blank"
     rel="noreferrer"
   {{ end }}

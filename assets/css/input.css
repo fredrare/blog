@@ -133,6 +133,12 @@ a:focus {
 .c-rich-text a:focus {
   color: theme("colors.java.500");
 }
+.c-rich-text a.external::after {
+  content: "\2934\FE0E";
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.85em;
+}
 .c-rich-text > * + * {
   @apply mt-6;
 }
