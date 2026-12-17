@@ -17,6 +17,7 @@ author: Fredrare
 ## Introduction
 Since some panic cryptography news this month spread, the stocks fell dramatically, cryptocurrencies took a hit and LinkedIn got filled with security experts' posts on [post-quantum cryptography](https://en.wikipedia.org/wiki/Post-quantum_cryptography), a small subset of people are actually wondering how to actually migrate towards a future-proof (as far as one can assure) infrastructure. This includes, of course, quantum-resistant key exchange algorithms and ssh key pairs.
 ![Yes, things went down a bit (Bitcoin's graph)](coinmarketcap.png)
+
 In this article, I will briefly explain what has been done by the [OpenSSH project](https://www.openssh.org/pq.html), what this means for anyone trying to remain post-quantum (or post-ai) safe and also how to upgrade.
 ## Key Exchange (KEX)
 ### What even is this?
@@ -57,11 +58,15 @@ In general, most Unix/Linux systems maintain a relatively recent version of Open
 
 You may see there that the default key pair generation was set for ed25519, which is the key I was already using. I just upgraded to `macOS Golden Gate 27.3`and it came with a newer ssh version:
 ![ssh after upgrading](new_ssh.png)
+
 As mentioned in the timeline earlier, even though this version supports PQ keys, it was not enabled by default. I needed to specify the algorithm I wanted to use.
 ![PQ key generation available](new_key_pair.png)
+
 Now, With that selected, I can finally use my PQ key pair while it's safe to do so and only with servers that actually support it. For instance, below I show you how I tried to add this key to my GitHub account, in an unfruitful attempt.![Trying to add my new key to Github](github_dialog.png)
+
 I can easily try to add it, but it was useless, as the picture below shows.
 ![GitHub won't let me though](github_failure.png)
+
 Well, we tried at least. There's a [GitHub discussion](https://github.com/orgs/community/discussions/214623) for this specific feature to be added, as it's becoming increasingly important to do so.
 ## Conclusion
 Just update your operating system if you don't want to do much, and generate your key pair from there. You may also upgrade simply the OpenSSH version using a package manager, like Homebrew in macOS, or the default in your distribution. This will be especially useful for servers, where it's not common to upgrade everything at once, but rather what needs to be upgraded. For now, check that it has, at least v9.0 to keep the connection safe from a [HNDL attack](https://en.wikipedia.org/wiki/Harvest_now,_decrypt_later). If you can, use the latest version though.
