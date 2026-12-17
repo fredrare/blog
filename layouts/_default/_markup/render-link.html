@@ -5,5 +5,7 @@
     class="external"
     target="_blank"
     rel="noreferrer"
+  {{ else }}
+    class="internal"
   {{ end }}
   >{{ .Text | safeHTML }}</a>
