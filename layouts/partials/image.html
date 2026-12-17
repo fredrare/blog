@@ -3,7 +3,7 @@
   {{- $src := resources.Get .Destination -}}
 {{- end -}}
 {{- $respSizes := slice "640" "960" "1280" "1920" -}}
-{{- $dataSizes := "(min-width: 1280px) 1920px, (min-width: 960px) 1280px, (min-width: 640px) 960px, 100vw" -}}
+{{- $dataSizes := printf "(max-width: %dpx) 100vw, %dpx" $src.Width $src.Width -}}
 {{/*
 	Then, we create a 640-pixel-wide JPG of the image.
 	This will serve as the "fallback" image for that tiny percentage
@@ -38,6 +38,10 @@
 							{{- if $i }}, {{ end -}}{{- $currentImage.RelPermalink }} {{ . }}w 
 						{{- end -}}
 					{{- end -}}
+				{{- end -}}
+				{{- if not (in $respSizes (string $src.Width)) -}}
+					{{- $full := $src.Filter (images.Process "webp q100") -}}
+					{{- if ge $src.Width 640 }}, {{ end -}}{{- $full.RelPermalink }} {{ $src.Width }}w
 				{{- end -}}"
 				sizes="{{ $dataSizes }}"
 				width="{{ $src.Width }}"
