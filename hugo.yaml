@@ -17,7 +17,7 @@ markup:
 params:
   description: Just an acoustic vibing weeb
   env: production # for Google Analytics and DISQUS.
-  avatar: /images/anti.png 
+  avatar: /images/anti.jpeg 
   fuse: true # for searchbox. JSON must added to output contents. See [outputs].
   math: true # for introducing $KaTeX$
   useChineseFonts: true 
@@ -25,9 +25,9 @@ params:
   themeColor: "#f1f5f9"
   social:
     github: https://github.com/fredrare
-    discord: https://discord.gg/tJa66GNhej
-    twitch: https://www.twitch.tv/antitesista
-    youtube: https://www.youtube.com/@antitesista
+    # discord: https://discord.gg/tJa66GNhej
+    # twitch: https://www.twitch.tv/antitesista
+    # youtube: https://www.youtube.com/@antitesista
   author:
     name: Fredrare
     homepage: https://fredrare.com

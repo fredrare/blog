@@ -1,9 +1,10 @@
-{{$scratch := newScratch}} {{ range (.Pages)}} {{$scratch.Add "total" .WordCount}} {{ end }}
+{{ $posts := where .Site.RegularPages "Section" "post" }}
+{{ $scratch := newScratch }} {{ range $posts }} {{ $scratch.Add "total" .WordCount }} {{ end }}
 <div class="md:max-w-xs flex flex-col md:items-end pt-2">
   {{ partial "social-follow.html" . }}
   <div class="a-gray text-sm text-gray-500 leading-tight">
     {{.Site.Copyright|safeHTML}}
     <br />
-    Hay {{ len .Pages }} artículos con un total de {{$scratch.Get "total" }} palabras.
+    There are {{ len $posts }} posts, with ~{{ $scratch.Get "total" }} words.
   </div>
 </div>
