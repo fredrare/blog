@@ -1,0 +1,7 @@
+{{- $d := .Destination -}}
+{{- if not (or (hasPrefix $d "http") (hasPrefix $d "//") (hasPrefix $d "mailto:") (hasPrefix $d "#")) -}}
+{{- with $.Page.GetPage $d }}{{ $d = .RelPermalink }}{{ end -}}
+{{- $d = urls.JoinPath site.Params.author.homepage $d -}}
+{{- end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

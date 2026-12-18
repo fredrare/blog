@@ -1,0 +1,7 @@
+{{- $src := .Page.Resources.Get .Destination | default (resources.Get .Destination) -}}
+{{- $base := site.Params.author.homepage -}}
+{{- if $src -}}
+<img src="{{ urls.JoinPath $base $src.RelPermalink }}" width="{{ $src.Width }}" height="{{ $src.Height }}" alt="{{ .PlainText }}">
+{{- else -}}
+<img src="{{ if hasPrefix .Destination "http" }}{{ .Destination }}{{ else }}{{ urls.JoinPath $base .Destination }}{{ end }}" alt="{{ .PlainText }}">
+{{- end -}}
