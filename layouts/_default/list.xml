@@ -12,7 +12,9 @@
 {{- $pages = $pages | first $limit -}}
 {{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+{{- $avatar := "" -}}
+{{- with resources.Get (strings.TrimPrefix "/" site.Params.avatar) -}}{{ $avatar = urls.JoinPath $base .RelPermalink }}{{- end -}}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>{{ if eq  .Title  .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{.}} on {{ end }}{{ .Site.Title }}{{ end }}</title>
     <link>{{ urls.JoinPath $base .RelPermalink }}</link>
@@ -33,6 +35,10 @@
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       {{ with .Site.Params.Author.email }}<author>{{.}}{{ with $.Site.Params.Author.name }} ({{.}}){{end}}</author>{{end}}
       <guid>{{ urls.JoinPath $base .RelPermalink }}</guid>
+      {{- with $avatar }}
+      <media:thumbnail url="{{ . }}" width="460" height="460" />
+      <media:content url="{{ . }}" medium="image" type="image/jpeg" />
+      {{- end }}
       <description>{{ .Content | html }}</description>
     </item>
     {{ end }}
